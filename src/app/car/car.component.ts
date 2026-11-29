@@ -4,13 +4,14 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CarEntity } from 'src/app/interfaces/car-entity';
 import { CarStatus } from 'src/app/interfaces/car-status';
 import { CarIdCheck } from 'src/app/interfaces/car-id-check';
+import { StaticComponentMethods } from 'src/app/static-component-methods/static-component-methods';
 
 @Component({
   selector: 'app-car',
   templateUrl: './car.component.html',
   styleUrls: ['./car.component.scss']
 })
-export class CarComponent implements OnInit, OnChanges {
+export class CarComponent extends StaticComponentMethods implements OnInit, OnChanges {
   @Input() index!: number
   @Input() viewMode!: boolean
   @Input() data!: CarEntity
@@ -30,13 +31,15 @@ export class CarComponent implements OnInit, OnChanges {
     return years
   })()
 
-  constructor() { }
+  constructor() { 
+    super()
+  }
 
   ngOnInit(): void {
     this.form = new FormGroup({
-      id: new FormControl(this.data.id, [Validators.required, Validators.pattern(/^[A-Z]{2}[0-9]{4}[A-Z]{2}$/)]),
-      manufacturer: new FormControl(this.data.manufacturer, Validators.required),
-      model: new FormControl(this.data.model, Validators.required),
+      id: new FormControl(this.data.id, [CarComponent.enableValidatorIfTouched(Validators.required), Validators.pattern(/^[A-Z]{2}[0-9]{4}[A-Z]{2}$/)]),
+      manufacturer: new FormControl(this.data.manufacturer, CarComponent.enableValidatorIfTouched(Validators.required)),
+      model: new FormControl(this.data.model, CarComponent.enableValidatorIfTouched(Validators.required)),
       year: new FormControl(this.data.year)
     })
     this.form.valueChanges.subscribe({

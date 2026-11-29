@@ -7,13 +7,14 @@ import { CarOwnersService } from 'src/app/services/car-owners.service';
 import { CarStatus } from 'src/app/interfaces/car-status';
 import { CarEntity } from 'src/app/interfaces/car-entity';
 import { CarIdCheck } from 'src/app/interfaces/car-id-check';
+import { StaticComponentMethods } from 'src/app/static-component-methods/static-component-methods';
 
 @Component({
   selector: 'app-owner',
   templateUrl: './owner.component.html',
   styleUrls: ['./owner.component.scss']
 })
-export class OwnerComponent implements OnInit {
+export class OwnerComponent extends StaticComponentMethods implements OnInit {
   public carIdCheck!: CarIdCheck
   public viewMode: boolean = false
   public form!: FormGroup
@@ -33,10 +34,12 @@ export class OwnerComponent implements OnInit {
     private carOwnersService: CarOwnersService,
     private route: ActivatedRoute,
     private router: Router
-  ) { }
+  ) { 
+    super()
+  }
 
   ngOnInit(): void {
-    let validators: ValidatorFn[] = [Validators.required, Validators.pattern(/^[A-Z\u0410-\u042f][a-z\u0430-\u044f]+$/)]
+    let validators: ValidatorFn[] = [OwnerComponent.enableValidatorIfTouched(Validators.required), Validators.pattern(/^[A-Z\u0410-\u042f][a-z\u0430-\u044f]+$/)]
 
     this.carOwnersService.buildCarIdsCache()
 
@@ -111,11 +114,12 @@ export class OwnerComponent implements OnInit {
   }
 
   addCar(): void {
+    let currYear: number = (new Date()).getFullYear()
     this.owner.cars.push({
       id: '',
       manufacturer: '',
       model: '',
-      year: 2021
+      year: currYear
     })
   }
   deleteCar(index: number): void {

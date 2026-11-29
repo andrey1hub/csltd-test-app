@@ -8,21 +8,21 @@
         <div class="row mb-1">
           <div class="col-4 pt-2">Фамилия</div>
           <div class="col-8">
-            <input type="text" class="form-control" formControlName="surname" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.surname.invalid">
+            <input type="text" class="form-control" placeholder="обязательное поле" formControlName="surname" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.surname.invalid">
             <span class="pt-2" [ngStyle]="{ display: viewMode ? 'block' : 'none' }">{{ owner?.surname }}</span>
           </div>
         </div>
         <div class="row mb-1">
           <div class="col-4 pt-2">Имя</div>
           <div class="col-8">
-            <input type="text" class="form-control" formControlName="name" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.name.invalid">
+            <input type="text" class="form-control" placeholder="обязательное поле" formControlName="name" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.name.invalid">
             <span class="pt-2" [ngStyle]="{ display: viewMode ? 'block' : 'none' }">{{ owner?.name }}</span>
           </div>
         </div>
         <div class="row mb-3">
           <div class="col-4 pt-2">Отчество</div>
           <div class="col-8">
-            <input type="text" class="form-control" formControlName="patronymic" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.patronymic.invalid">
+            <input type="text" class="form-control" placeholder="обязательное поле" formControlName="patronymic" [ngStyle]="{ display: !viewMode ? 'block' : 'none' }" [class.is-invalid]="form.controls.patronymic.invalid">
             <span class="pt-2" [ngStyle]="{ display: viewMode ? 'block' : 'none' }">{{ owner?.patronymic }}</span>
           </div>
         </div>

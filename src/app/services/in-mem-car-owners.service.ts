@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { InMemoryDbService, RequestInfo } from 'angular-in-memory-web-api';
+import { InMemoryDbService } from 'angular-in-memory-web-api';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +8,9 @@ export class InMemCarOwnersService implements InMemoryDbService {
 
   constructor() { }
 
-  createDb(reqInfo?: RequestInfo) {
+  createDb() {
+    let currYear: number = (new Date()).getFullYear()
+
     return {
       owners: [
         {
@@ -21,7 +23,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX1111HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -35,7 +37,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX2222HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -49,7 +51,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX3333HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -63,7 +65,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX4444HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -77,7 +79,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX5555HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -91,7 +93,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX6666HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -105,7 +107,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX7777HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         },
@@ -119,7 +121,7 @@ export class InMemCarOwnersService implements InMemoryDbService {
               id: 'AX8888HP',
               manufacturer: 'Mercedes-Benz',
               model: 'S1000',
-              year: 2021
+              year: currYear
             }
           ]
         }
